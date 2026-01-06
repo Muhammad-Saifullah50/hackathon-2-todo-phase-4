@@ -6,9 +6,9 @@
 backend:
   replicaCount: 1
   image:
-    repository: todomore-backend
-    tag: dev-latest
-    pullPolicy: IfNotPresent
+    repository: saifullahmuhammad/todomore-backend
+    tag: v2
+    pullPolicy: Always
   env:
     FRONTEND_URL: http://todomore-frontend:3000
     MCP_SERVER_URL: http://todomore-mcp:8000/mcp/
@@ -23,9 +23,9 @@ backend:
 frontend:
   replicaCount: 1
   image:
-    repository: todomore-frontend
-    tag: dev-latest
-    pullPolicy: IfNotPresent
+    repository: saifullahmuhammad/todomore-frontend
+    tag: v2
+    pullPolicy: Always
   env:
     NEXT_PUBLIC_API_URL: http://todomore-backend:9000
     BETTER_AUTH_URL: http://todomore-frontend:3000
@@ -40,9 +40,9 @@ frontend:
 mcp:
   replicaCount: 1
   image:
-    repository: todomore-mcp
-    tag: dev-latest
-    pullPolicy: IfNotPresent
+    repository: saifullahmuhammad/todomore-mcp
+    tag: v2
+    pullPolicy: Always
   env:
     MCP_PORT: "8000"
   resources:

@@ -1,8 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // Remove 'standalone' for Vercel deployments
-  // Vercel handles its own optimized output format
+  output: 'standalone',
   turbopack: {
     root: __dirname,
   },

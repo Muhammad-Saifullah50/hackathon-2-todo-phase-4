@@ -22,6 +22,8 @@ spec:
         - name: mcp
           image: "{{ .Values.mcp.image.repository }}:{{ .Values.mcp.image.tag }}"
           imagePullPolicy: {{ .Values.mcp.image.pullPolicy }}
+          command: ["/usr/local/bin/python"]
+          args: ["-c", "import sys; sys.path.insert(0, '/app/.venv/lib/python3.13/site-packages'); from uvicorn.main import main; main(['main:app', '--host', '0.0.0.0', '--port', '8000'])"]
           ports:
             - containerPort: 8000
               name: http
